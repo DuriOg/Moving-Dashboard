@@ -1,6 +1,38 @@
 import pandas as pd
 import streamlit as st
 
+from pathlib import Path
+
+DATA_DIR = Path("data")
+RAW_PATH = DATA_DIR / "sales_raw.csv"
+
+if not RAW_PATH.exists():
+    st.error("Missing data/sales_raw.csv. Please upload the raw data file.")
+    st.stop()
+
+df = pd.read_csv(RAW_PATH)
+
+# ---- CLEANING (same logic as clean.py) ----
+df.columns = (
+    df.columns.astype(str)
+    .str.strip()
+    .str.lower()
+    .str.replace(" ", "_")
+)
+
+for col in ["client_name", "area", "lead_source"]:
+    df[col] = df[col].astype(str).str.strip()
+
+df["lead_source"] = df["lead_source"].str.replace(r"\s+", " ", regex=True).str.title()
+
+df["date"] = pd.to_datetime(df["date"], errors="coerce")
+df["job_value"] = pd.to_numeric(df["job_value"], errors="coerce")
+
+df = df.dropna(subset=["date", "job_value", "job_id", "area", "lead_source"])
+
+df["week_label"] = df["date"].dt.strftime("%Y-W%V")
+df["month_label"] = df["date"].dt.strftime("%Y-%m")
+
 st.set_page_config(page_title="Sales & Jobs Dashboard", page_icon="📊", layout="wide")
 
 # ---------- Premium UI CSS + hide Streamlit chrome ----------
@@ -66,7 +98,7 @@ header {visibility: hidden;}
 """, unsafe_allow_html=True)
 
 # ---------- Load clean data ----------
-df = pd.read_csv("data/sales_clean.csv")
+
 df["date"] = pd.to_datetime(df["date"], errors="coerce")
 df = df.dropna(subset=["date"])
 
@@ -227,4 +259,5 @@ with tab3:
 
 with st.expander("📄 View Job Details"):
     show = filtered.sort_values("date", ascending=False)[["date","job_id","client_name","area","lead_source","job_value"]]
+
     st.dataframe(show, use_container_width=True)

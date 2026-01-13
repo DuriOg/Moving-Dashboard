@@ -1,0 +1,15 @@
+date,job_id,client_name,area,lead_source,job_value
+2024-01-02,2001,John Dlamini,Gauteng,Google,1800
+2024-01-03,2002,Sarah Mokoena,Western Cape,WhatsApp,2500
+2024-01-04,2003,Mike Naidoo,Gauteng,Referral,3200
+2024-01-05,2004,Anna Jacobs,KZN,Google,1500
+2024-01-06,2005,Peter Smith,Gauteng,Facebook,2800
+2024-01-08,2006,Lebo Nkosi,Western Cape,Google,2100
+2024-01-10,2007,Ayesha Khan,KZN,WhatsApp,1700
+2024-01-12,2008,Tom Brown,Gauteng,Referral,4000
+2024-01-15,2009,Thabo Molefe,Gauteng,Google,2300
+2024-01-18,2010,Claire Adams,Western Cape,Facebook,2600
+2024-01-20,2011,Sipho Khumalo,KZN,Referral,1900
+2024-01-22,2012,Nicole Pretorius,Gauteng,Google,3500
+2024-01-25,2013,Ahmed Hassan,Western Cape,WhatsApp,2200
+2024-01-28,2014,Vanessa Daniels,KZN,Google,1600
